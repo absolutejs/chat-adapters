@@ -2,7 +2,8 @@
   "name": "@absolutejs/chat-adapters",
   "private": true,
   "workspaces": [
-    "matrix"
+    "matrix",
+    "slack"
   ],
   "scripts": {
     "test": "bun run --filter '*' test",

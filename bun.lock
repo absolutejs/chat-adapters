@@ -12,10 +12,24 @@
         "@absolutejs/chat": "^0.1.0",
       },
     },
+    "slack": {
+      "name": "@absolutejs/chat-slack",
+      "version": "0.1.0",
+      "dependencies": {
+        "@absolutejs/linked-providers": "^0.0.8",
+      },
+      "peerDependencies": {
+        "@absolutejs/chat": "^0.1.0",
+      },
+    },
   },
   "packages": {
     "@absolutejs/chat": ["@absolutejs/chat@0.1.0", "", {}, "sha512-MswtXAa2fjptkDG2XGl9tTvIMJPgfPAaHPej13USwqKYy2u0p9vvDskY96oqSqydaktNmfHTDD9+FUx76qRFbg=="],
 
     "@absolutejs/chat-matrix": ["@absolutejs/chat-matrix@workspace:matrix"],
+
+    "@absolutejs/chat-slack": ["@absolutejs/chat-slack@workspace:slack"],
+
+    "@absolutejs/linked-providers": ["@absolutejs/linked-providers@0.0.8", "", {}, "sha512-BaIXzpfyk3BZpcf2d74pqT4C5NgB9/1AYHqZEaHOvaVBS/SK/om3PjEImX3EXzZNKK+TtIu8gAVF7Tzh5M8r/w=="],
   }
 }
