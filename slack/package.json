@@ -1,6 +1,7 @@
 {
   "name": "@absolutejs/chat-slack",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "license": "Apache-2.0",
   "type": "module",
   "description": "Read authorized Slack conversations and thread history using a linked user account.",
   "exports": {
