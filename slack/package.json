@@ -28,7 +28,7 @@
   "scripts": {
     "build": "rm -rf dist && bun build src/index.ts --target=node --outdir dist && tsc --project tsconfig.build.json",
     "test": "bun test",
-    "typecheck": "bun check",
+    "typecheck": "tsc --noEmit",
     "check:package": "bun run typecheck && bun test && bun run build && absolute-changelog check --offline",
     "prepublishOnly": "bun run check:package"
   },
