@@ -7,16 +7,20 @@
     },
     "matrix": {
       "name": "@absolutejs/chat-matrix",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "peerDependencies": {
         "@absolutejs/chat": "^0.1.0",
       },
     },
     "slack": {
       "name": "@absolutejs/chat-slack",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "dependencies": {
-        "@absolutejs/linked-providers": "^0.0.8",
+        "@absolutejs/linked-providers": ">=0.0.8 <0.1.0",
+      },
+      "devDependencies": {
+        "@absolutejs/changelog": "^0.10.0",
+        "typescript": "5.9.3",
       },
       "peerDependencies": {
         "@absolutejs/chat": "^0.1.0",
@@ -24,12 +28,16 @@
     },
   },
   "packages": {
-    "@absolutejs/chat": ["@absolutejs/chat@0.1.0", "", {}, "sha512-MswtXAa2fjptkDG2XGl9tTvIMJPgfPAaHPej13USwqKYy2u0p9vvDskY96oqSqydaktNmfHTDD9+FUx76qRFbg=="],
+    "@absolutejs/changelog": ["@absolutejs/changelog@0.10.0", "", { "dependencies": { "typescript": "^5.8.3" }, "bin": { "absolute-changelog": "dist/cli.js" } }, "sha512-B0IVqK1tMRAtshuj1dhAPOsiMfnq1ZuCoUNKVv2SxWMBCp2ce4PkkQUyQb1++G1Q7niyurzHGGT+UfuP+EQ0kA=="],
+
+    "@absolutejs/chat": ["@absolutejs/chat@0.1.1", "", {}, "sha512-ReiMiw9TmfThm3TSR0ao3dinE26fHSxp9qdb8W8P8P9DsMRO5kohTJcRLYzeYG6h2J/udsI8Mz6dK12Rwy0DTQ=="],
 
     "@absolutejs/chat-matrix": ["@absolutejs/chat-matrix@workspace:matrix"],
 
     "@absolutejs/chat-slack": ["@absolutejs/chat-slack@workspace:slack"],
 
-    "@absolutejs/linked-providers": ["@absolutejs/linked-providers@0.0.8", "", {}, "sha512-BaIXzpfyk3BZpcf2d74pqT4C5NgB9/1AYHqZEaHOvaVBS/SK/om3PjEImX3EXzZNKK+TtIu8gAVF7Tzh5M8r/w=="],
+    "@absolutejs/linked-providers": ["@absolutejs/linked-providers@0.0.9", "", {}, "sha512-PKXpwc44oIiasCD8tb86Z8+gKZu8EUgkrVD9/FKmzyYYv6sXlUgfZLDV3gzvffkPLDpCeJcfPLIY6YkiHnnMAg=="],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
   }
 }

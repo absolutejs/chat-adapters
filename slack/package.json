@@ -1,9 +1,14 @@
 {
   "name": "@absolutejs/chat-slack",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Read authorized Slack conversations and thread history using a linked user account.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/absolutejs/chat-adapters.git",
+    "directory": "slack"
+  },
   "exports": {
     ".": {
       "types": "./src/index.ts",
@@ -11,22 +16,30 @@
     }
   },
   "files": [
+    "CHANGELOG.md",
+    "README.md",
+    "changelog.json",
     "dist",
-    "src",
-    "README.md"
+    "src"
   ],
   "peerDependencies": {
     "@absolutejs/chat": "^0.1.0"
   },
   "scripts": {
-    "build": "bun build src/index.ts --target=node --outdir dist",
+    "build": "rm -rf dist && bun build src/index.ts --target=node --outdir dist && tsc --project tsconfig.build.json",
     "test": "bun test",
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "check:package": "bun run typecheck && bun test && bun run build && absolute-changelog check --offline",
+    "prepublishOnly": "bun run check:package"
   },
   "publishConfig": {
     "access": "public"
   },
   "dependencies": {
-    "@absolutejs/linked-providers": "^0.0.8"
+    "@absolutejs/linked-providers": ">=0.0.8 <0.1.0"
+  },
+  "devDependencies": {
+    "@absolutejs/changelog": "^0.10.0",
+    "typescript": "5.9.3"
   }
 }

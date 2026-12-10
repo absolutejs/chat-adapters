@@ -1,1 +1,2 @@
-{"compilerOptions":{"strict":true,"skipLibCheck":true,"module":"ESNext","moduleResolution":"bundler","target":"ES2022","noUncheckedIndexedAccess":true},"include":["src/**/*.ts"]}
+{"compilerOptions":{"strict":true,"skipLibCheck":true,"module":"ESNext","moduleResolution":"bundler","target":"ES2022","noUncheckedIndexedAccess":true},"include":[
+		"changelog/**/*","src/**/*.ts"]}

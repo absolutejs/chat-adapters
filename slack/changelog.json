@@ -1,0 +1,16 @@
+{
+	"contract": 1,
+	"name": "@absolutejs/chat-slack",
+	"releases": [
+		{
+			"changes": [
+				{
+					"kind": "fixed",
+					"summary": "Accept @absolutejs/linked-providers 0.0.9 so installs alongside the current release share one copy"
+				}
+			],
+			"date": "2026-12-10",
+			"version": "0.1.2"
+		}
+	]
+}

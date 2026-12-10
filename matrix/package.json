@@ -4,6 +4,11 @@
   "license": "Apache-2.0",
   "type": "module",
   "description": "Read Matrix conversations and incremental room timelines for AbsoluteJS Chat.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/absolutejs/chat-adapters.git",
+    "directory": "matrix"
+  },
   "exports": {
     ".": {
       "types": "./src/index.ts",
