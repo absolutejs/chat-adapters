@@ -29,7 +29,7 @@
     "build": "rm -rf dist && bun build src/index.ts --target=node --outdir dist && tsc --project tsconfig.build.json",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "check:package": "bun run typecheck && bun test && bun run build && absolute-changelog check --offline",
+    "check:package": "bun run typecheck && bun test && bun run build && absolute-changelog check",
     "prepublishOnly": "bun run check:package"
   },
   "publishConfig": {
