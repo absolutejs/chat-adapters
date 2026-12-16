@@ -1,0 +1,31 @@
+{
+  "contract": 2,
+  "identity": {
+    "name": "@absolutejs/chat-slack",
+    "category": "messaging",
+    "tagline": "Read authorized Slack conversations and threads",
+    "description": "Read authorized Slack conversations and thread history using a linked user account.",
+    "docsUrl": "https://github.com/absolutejs/chat-adapters/tree/main/slack"
+  },
+  "discovery": {
+    "intents": ["read authorized Slack conversations and threads"],
+    "keywords": ["messaging", "chat", "slack"]
+  },
+  "integration": {
+    "mode": "code-first",
+    "description": "Import @absolutejs/chat-slack in application code."
+  },
+  "settings": {
+    "type": "object",
+    "properties": {}
+  },
+  "wiring": [],
+  "requires": {
+    "peers": [
+      {
+        "name": "@absolutejs/chat",
+        "range": "^0.1.0"
+      }
+    ]
+  }
+}

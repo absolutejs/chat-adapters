@@ -7,14 +7,14 @@
     },
     "matrix": {
       "name": "@absolutejs/chat-matrix",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "peerDependencies": {
         "@absolutejs/chat": "^0.1.0",
       },
     },
     "slack": {
       "name": "@absolutejs/chat-slack",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "dependencies": {
         "@absolutejs/linked-providers": ">=0.0.8 <0.1.0",
       },

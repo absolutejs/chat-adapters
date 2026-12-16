@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/chat-matrix",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Read Matrix conversations and incremental room timelines for AbsoluteJS Chat.",
@@ -13,12 +13,21 @@
     ".": {
       "types": "./src/index.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./manifest": {
+      "types": "./manifest.d.mts",
+      "import": "./manifest.mjs",
+      "default": "./manifest.mjs"
+    },
+    "./manifest.json": "./manifest.json"
   },
   "files": [
     "dist",
     "src",
-    "README.md"
+    "README.md",
+    "manifest.json",
+    "manifest.mjs",
+    "manifest.d.mts"
   ],
   "peerDependencies": {
     "@absolutejs/chat": "^0.1.0"
@@ -30,5 +39,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "absolutejs": {
+    "manifestContract": 2
   }
 }
