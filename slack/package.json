@@ -48,7 +48,7 @@
     "@absolutejs/linked-providers": ">=0.0.8 <0.1.0"
   },
   "devDependencies": {
-    "@absolutejs/changelog": "^0.10.0",
+    "@absolutejs/changelog": "^0.10.3",
     "typescript": "5.9.3"
   },
   "absolutejs": {
