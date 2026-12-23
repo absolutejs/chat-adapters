@@ -5,6 +5,20 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "Require scoped linked accounts on each Slack request",
+					"symbols": [
+						"createSlackChatAdapter",
+						"SlackChatOptions"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.2.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Every Slack request has a deadline (timeoutMs, default 30 s); a timeout, unreachable Slack or non-JSON answer throws a SlackChatError (timeout, unreachable, invalid_response) instead of a raw error",
 					"symbols": [

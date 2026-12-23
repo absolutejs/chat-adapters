@@ -7,16 +7,16 @@
     },
     "matrix": {
       "name": "@absolutejs/chat-matrix",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "peerDependencies": {
         "@absolutejs/chat": "^0.1.0",
       },
     },
     "slack": {
       "name": "@absolutejs/chat-slack",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "dependencies": {
-        "@absolutejs/linked-providers": ">=0.0.8 <0.1.0",
+        "@absolutejs/linked-providers": "0.1.0",
       },
       "devDependencies": {
         "@absolutejs/changelog": "^0.10.3",
@@ -36,7 +36,7 @@
 
     "@absolutejs/chat-slack": ["@absolutejs/chat-slack@workspace:slack"],
 
-    "@absolutejs/linked-providers": ["@absolutejs/linked-providers@0.0.9", "", {}, "sha512-PKXpwc44oIiasCD8tb86Z8+gKZu8EUgkrVD9/FKmzyYYv6sXlUgfZLDV3gzvffkPLDpCeJcfPLIY6YkiHnnMAg=="],
+    "@absolutejs/linked-providers": ["@absolutejs/linked-providers@0.1.0", "", { "peerDependencies": { "@absolutejs/health": ">=0.6.0 <0.8.0" }, "optionalPeers": ["@absolutejs/health"] }, "sha512-2LdrJbbIqtTljsESW8QawGSiZVubVrfgnrOi5G1ekSUwK29DzDSugz8j3IjyyOYprnJ2U+0RT6zzsAFOg4zB5A=="],
 
     "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
   }

@@ -21,3 +21,7 @@ Health is recorded where the adapter is used: `@absolutejs/sync-pack-chat`
 records every call as a `chat.provider.*` source in `@absolutejs/sync/health`,
 and its classifier reads `status`, so a refused token reads as credentials, a
 rate limit as busy and an outage as down instead of a bare error.
+
+## Migrating linked accounts
+
+Supply a trusted ScopedLinkedResolver from @absolutejs/linked-providers 0.1 for each tenant, owner, grant, binding, external account and purpose. Set exact scopes and a lease ceiling longer than the requested minimum validity. Recheck permissions on every lease. Stop old workers and adopt existing accounts offline through reviewLinkedAccount. Reauthorize any uncertain account. Pending rotations require reviewed recovery. Only offline test doubles may specify mode "synthetic".

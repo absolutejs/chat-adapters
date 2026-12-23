@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/chat-slack",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Read authorized Slack conversations and thread history using a linked user account.",
@@ -45,7 +45,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@absolutejs/linked-providers": ">=0.0.8 <0.1.0"
+    "@absolutejs/linked-providers": "0.1.0"
   },
   "devDependencies": {
     "@absolutejs/changelog": "^0.10.3",

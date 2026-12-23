@@ -29,6 +29,7 @@ function make(
         });
         return { ...grant, scopes: [...grant.scopes] };
       },
+      mode: "synthetic" as const,
       getAccessToken: () => ({
         accessToken: "test",
         grantedScopes: [...grant.scopes],

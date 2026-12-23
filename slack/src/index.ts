@@ -1,3 +1,4 @@
+import { requireScopedResolver } from "@absolutejs/linked-providers";
 import type { ChatAdapter, ChatMessage } from "@absolutejs/chat";
 import type { LinkedProviderCredentialResolver } from "@absolutejs/linked-providers";
 
@@ -11,10 +12,7 @@ export type SlackConversationType = keyof typeof scopes;
 export interface SlackChatOptions {
   ownerRef: string;
   bindingId: string;
-  resolver: Pick<
-    LinkedProviderCredentialResolver,
-    "resolveCredential" | "getAccessToken"
-  >;
+  resolver: LinkedProviderCredentialResolver;
   conversationTypes?: readonly SlackConversationType[];
   fetch?: (url: URL, init: RequestInit) => Promise<Response>;
   /** Deadline for each Slack API request, in milliseconds. Default 30000. */
@@ -141,6 +139,7 @@ export function createSlackChatAdapter(options: SlackChatOptions): ChatAdapter {
     scopes[t] + ":history",
   ]);
   async function request(method: string, params: URLSearchParams) {
+    requireScopedResolver(options.resolver);
     const grant = await options.resolver.resolveCredential({
       ownerRef: options.ownerRef,
       bindingId: options.bindingId,
@@ -174,9 +173,13 @@ export function createSlackChatAdapter(options: SlackChatOptions): ChatAdapter {
       const timedOut =
         error instanceof Error &&
         (error.name === "TimeoutError" || error.name === "AbortError");
-      throw new SlackChatError(timedOut ? "timeout" : "unreachable", undefined, {
-        cause: error,
-      });
+      throw new SlackChatError(
+        timedOut ? "timeout" : "unreachable",
+        undefined,
+        {
+          cause: error,
+        },
+      );
     }
     if (response.status === 429) {
       const wait = response.headers.get("retry-after");
