@@ -17,3 +17,14 @@ if (first) {
 ```
 
 [Matrix client-server specification](https://spec.matrix.org/latest/client-server-api/)
+
+## Failures and health
+
+Every request has a deadline (`timeoutMs`, default 30 seconds) and never
+follows redirects. A failure throws a `MatrixChatError` with `status` (the HTTP status, or 0 when the homeserver couldn't be reached or didn't answer in time, with `cause`) and Matrix's `errcode` when it sent one. Messages never
+carry the token or a response body.
+
+Health is recorded where the adapter is used: `@absolutejs/sync-pack-chat`
+records every call as a `chat.provider.*` source in `@absolutejs/sync/health`,
+and its classifier reads `status`, so a refused token reads as credentials, a
+rate limit as busy and an outage as down instead of a bare error.

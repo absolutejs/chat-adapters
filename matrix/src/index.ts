@@ -26,6 +26,24 @@ export interface MatrixChatOptions {
   accessToken: string;
   connectionId: string;
   fetch?: (url: URL, init: RequestInit) => Promise<Response>;
+  /** Deadline for each request to the homeserver, in milliseconds. Default 30000. */
+  timeoutMs?: number;
+}
+
+/** A homeserver request that failed. `status` is the HTTP status, or 0 when the
+ *  homeserver couldn't be reached or didn't answer in time (see `cause`);
+ *  `errcode` is Matrix's own code (`M_UNKNOWN_TOKEN`, `M_LIMIT_EXCEEDED`, …) when
+ *  it sent one. Health classifiers read `status`. Never carries the token. */
+export class MatrixChatError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+    readonly errcode?: string,
+    options?: ErrorOptions,
+  ) {
+    super(message, options);
+    this.name = "MatrixChatError";
+  }
 }
 
 function project(room: string, event: RoomEvent): ChatChange | undefined {
@@ -66,18 +84,53 @@ export function createMatrixChatAdapter(
     throw new Error(
       "Expected a trusted HTTPS homeserver origin, access token and connection ID",
     );
+  const timeoutMs = options.timeoutMs ?? 30000;
   async function get(path: string, params: URLSearchParams) {
     const url = new URL("/_matrix/client/v3/" + path, origin);
     url.search = params.toString();
-    return (options.fetch ?? fetch)(url, {
-      headers: { Authorization: "Bearer " + options.accessToken },
-      redirect: "error",
-    });
+    try {
+      return await (options.fetch ?? fetch)(url, {
+        headers: { Authorization: "Bearer " + options.accessToken },
+        redirect: "error",
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch (error) {
+      const timedOut =
+        error instanceof Error &&
+        (error.name === "TimeoutError" || error.name === "AbortError");
+      throw new MatrixChatError(
+        0,
+        timedOut
+          ? "Matrix request timed out"
+          : "Matrix request failed (unreachable)",
+        undefined,
+        { cause: error },
+      );
+    }
   }
   async function json<T>(response: Response): Promise<T> {
-    if (!response.ok)
-      throw new Error("Matrix request failed (HTTP " + response.status + ")");
-    return response.json() as Promise<T>;
+    if (!response.ok) {
+      const body: unknown = await response.json().catch(() => null);
+      const errcode =
+        body instanceof Object && typeof Reflect.get(body, "errcode") === "string"
+          ? String(Reflect.get(body, "errcode"))
+          : undefined;
+      throw new MatrixChatError(
+        response.status,
+        "Matrix request failed (HTTP " + response.status + ")",
+        errcode,
+      );
+    }
+    try {
+      return (await response.json()) as T;
+    } catch (error) {
+      throw new MatrixChatError(
+        response.status,
+        "Matrix request failed (invalid JSON)",
+        undefined,
+        { cause: error },
+      );
+    }
   }
   return {
     account: { provider: "matrix", connectionId: options.connectionId },
