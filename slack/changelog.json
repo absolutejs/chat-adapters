@@ -5,6 +5,33 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Every Slack request has a deadline (timeoutMs, default 30 s); a timeout, unreachable Slack or non-JSON answer throws a SlackChatError (timeout, unreachable, invalid_response) instead of a raw error",
+					"symbols": [
+						"createSlackChatAdapter"
+					]
+				},
+				{
+					"kind": "added",
+					"summary": "SlackChatError has a name and a status: the HTTP status its code means (401 invalid or revoked token, 403 missing scope, 429 rate limited), so health classifiers read it correctly",
+					"symbols": [
+						"SlackChatError"
+					]
+				},
+				{
+					"kind": "added",
+					"summary": "SlackChatOptions.timeoutMs sets the per-request deadline",
+					"symbols": [
+						"SlackChatOptions"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.1.4"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Expose a contract 2 package manifest for discovery by developers, agent catalogs and Doctor."
 				}

@@ -17,14 +17,44 @@ export interface SlackChatOptions {
   >;
   conversationTypes?: readonly SlackConversationType[];
   fetch?: (url: URL, init: RequestInit) => Promise<Response>;
+  /** Deadline for each Slack API request, in milliseconds. Default 30000. */
+  timeoutMs?: number;
 }
 
+/* Slack answers most failures with HTTP 200 and `ok: false`; these give such
+ * an error the HTTP status it means, so a health classifier reads a revoked
+ * token as credentials and a missing scope as permission. */
+const CODE_STATUS: Readonly<Record<string, number>> = {
+  account_inactive: 401,
+  invalid_auth: 401,
+  missing_slackuser_grant: 401,
+  not_authed: 401,
+  token_expired: 401,
+  token_revoked: 401,
+  missing_scope: 403,
+  not_allowed_token_type: 403,
+  ratelimited: 429,
+  invalid_response: 502,
+};
+
 export class SlackChatError extends Error {
+  /** The HTTP status the failure means (see CODE_STATUS), or 0 when Slack
+   *  couldn't be reached or didn't answer in time. */
+  readonly status: number | undefined;
   constructor(
     readonly code: string,
     readonly retryAfterSeconds?: number,
+    options?: ErrorOptions,
   ) {
-    super("Slack: " + code);
+    super("Slack: " + code, options);
+    this.name = "SlackChatError";
+    const http = /^http_(\d{3})$/.exec(code);
+    this.status =
+      code === "timeout" || code === "unreachable"
+        ? 0
+        : http
+          ? Number(http[1])
+          : CODE_STATUS[code];
   }
 }
 
@@ -133,10 +163,21 @@ export function createSlackChatAdapter(options: SlackChatOptions): ChatAdapter {
     if (method !== "conversations.info")
       params.set("limit", method === "users.conversations" ? "200" : "15");
     url.search = params.toString();
-    const response = await (options.fetch ?? fetch)(url, {
-      headers: { Authorization: "Bearer " + lease.accessToken },
-      redirect: "error",
-    });
+    let response: Response;
+    try {
+      response = await (options.fetch ?? fetch)(url, {
+        headers: { Authorization: "Bearer " + lease.accessToken },
+        redirect: "error",
+        signal: AbortSignal.timeout(options.timeoutMs ?? 30000),
+      });
+    } catch (error) {
+      const timedOut =
+        error instanceof Error &&
+        (error.name === "TimeoutError" || error.name === "AbortError");
+      throw new SlackChatError(timedOut ? "timeout" : "unreachable", undefined, {
+        cause: error,
+      });
+    }
     if (response.status === 429) {
       const wait = response.headers.get("retry-after");
       throw new SlackChatError(
@@ -145,7 +186,12 @@ export function createSlackChatAdapter(options: SlackChatOptions): ChatAdapter {
       );
     }
     if (!response.ok) throw new SlackChatError("http_" + response.status);
-    const body: SlackPage = await response.json();
+    let body: SlackPage;
+    try {
+      body = await response.json();
+    } catch (error) {
+      throw new SlackChatError("invalid_response", undefined, { cause: error });
+    }
     if (body.ok !== true)
       throw new SlackChatError(body.error ?? "invalid_response");
     return body;
